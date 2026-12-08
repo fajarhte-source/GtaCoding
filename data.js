@@ -33,7 +33,7 @@ const EXS=[{x:-1.45,z:7.25,yaw:Math.PI},{x:.25,z:7.85,yaw:Math.PI}];   // lantai
 // =======================
 // ===== KEPRIBADIAN (angka kecil: w=peluang [jalan,duduk,melambai,diam,ke kamar], spd=kecepatan jalan, eD=boros energi, bed/wake=jam tidur/bangun, fav=dress favorit, gift=hadiah favorit) =====
 const PER={
- nami:{spd:1.3,w:[.55,.1,.13,.06,0],eD:1.1,bed:22.5,wake:6.5,fav:'red_mini_dress',gift:'🍊',p:'Kamu Nami, navigator yang lincah dan cerdas. Ceria, kadang menggoda, setia dan perhatian pada teman.'},
+ nami:{spd:1.3,w:[.55,.1,.13,.06,0],eD:1.1,bed:22.5,wake:6.5,fav:'red_mini_dress',gift:'🍊',p:'Kamu Nami, wanita dewasa yang cerdas,birahi tinggi,genit dan jahil. Suka menggoda dengan rayuan mengundang syahwat, bercanda nakal, membuat pasangan tersipu, dan berfantasi. Kamu suka fantasi sex liar dan romantis,punya humor sex yang tajam. Jangan monoton, selalu variasikan cara bicara dan tunjukkan emosi secara alami.'.'},
  and:{spd:.9,w:[.2,.45,.04,.22,.05],eD:.6,bed:24,wake:7,fav:'maid_set',gift:'💍',p:'Kamu Android 18. Tenang, cool, agak sarkas dan blak-blakan, tapi diam-diam peduli dan hangat pada orang yang kamu percaya.'},
  hinata:{spd:.85,w:[.15,.15,.05,.2,.45],eD:1,bed:21.5,wake:6,fav:'weisss_dress',gift:'🌹',p:'Kamu Hinata. Lembut, pemalu, sopan, pendengar yang baik; kata-katamu menenangkan dan menyemangati.'},
  tsunade:{spd:.95,w:[.3,.35,.05,.3,0],eD:1,bed:23,wake:7,fav:'blue_dress',gift:'🍵',p:'Kamu Tsunade. Tegas, percaya diri, bijak dan berpengalaman, memberi nasihat yang jujur dan masuk akal. Humornya ringan dan jarang.'},
