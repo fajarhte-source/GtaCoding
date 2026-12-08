@@ -114,8 +114,8 @@
   {const w0=where;where=function(){const q=holder.position;return outsideP(q)?'halaman luar rumah':w0()}}
   for(const n of ['sleepBtn','bathBtn','playBtn']){const f=window[n];window[n]=function(){if(S.out){say('Nanti dulu, aku lagi di luar~ 🌿');return}return f()}}
   {const h0=humanCtx;humanCtx=function(){let s=h0(),lv=bondLv(CTX);s+=' Level kedekatan di game hanyalah penanda progres, BUKAN syarat untuk bersikap akrab: sejak level berapa pun kamu boleh hangat, mesra, genit, dan romantis sesuai kepribadianmu (tetap tidak vulgar), dan jangan menyebut nama atau angka level dalam ucapanmu.';
-    if(lv===5)s+=' Kamu dan pemain sudah berstatus kekasih: bersikap romantis, manis, dan penuh perhatian sesuai kepribadianmu (tetap sopan, tidak vulgar).';
-    if(lv===6)s+=' Kamu adalah istri pemain: hangat, penuh kasih, romantis, dan setia sesuai kepribadianmu (tetap sopan, tidak vulgar).';
+    if(lv===5)s+=' Kamu dan pemain sudah berstatus kekasih: bersikap romantis, manis, dan penuh perhatian sesuai kepribadianmu (sangat vulgar).';
+    if(lv===6)s+=' Kamu adalah istri pemain: hangat, penuh kasih, romantis, dan setia sesuai kepribadianmu (sangat vulgar).';
     const lines=[];for(let i=2;i<=lv;i++)if(STY[key]&&STY[key][i])lines.push(STY[key][i].join(' '));
     if(lines.length)s+=' Cerita tentang dirimu yang sudah boleh kamu singgung (jangan diulang persis, singgung seperlunya): '+lines.join(' | ')+'.';
     if(S.out)s+=' Saat ini kamu sedang berada di halaman luar rumah ('+(S.oact||'jalan-jalan')+').';
