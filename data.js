@@ -87,6 +87,7 @@ Object.assign(LN.sora,{
  back:['Nah, orang yang kutunggu akhirnya datang! Cerita dulu, aku mau dengar.','Aku kangen. Kali ini jangan cuma menyapa lalu kabur.'],
  miss:['Aku hampir mengirim pesan duluan. Hampir, ya. 😜','Ada tempat kosong di sampingku. Sepertinya memang disiapkan untukmu.']
 });
+if(!EX.boa)EX.boa={};   // perbaikan: EX.boa belum ada sehingga data.js berhenti di sini (BARS dst tidak terdefinisi)
 Object.assign(EX.and,{hi:['Kau lagi. Kebetulan aku sedang ingin ditemani. 😏'],pat:['Jangan berhenti… maksudku, rambutku belum rapi.'],hug:['…Nyaman. Lima detik lagi. Mungkin sepuluh.']});
 Object.assign(EX.hinata,{hi:['A-aku senang kamu datang… boleh duduk di dekatku? 💕'],pat:['Aduh… kamu tahu aku gampang salah tingkah. 😳'],hug:['Boleh peluk aku sedikit lebih lama?']});
 Object.assign(EX.tsunade,{hi:['Nah, datang juga. Ayo, hibur aku dengan ceritamu. 😏'],pat:['Hahaha, kau memang suka menguji kesabaranku.'],hug:['Sini. Aku sedang tidak menolak pelukan.']});

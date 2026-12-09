@@ -114,8 +114,8 @@
   {const w0=where;where=function(){const q=holder.position;return outsideP(q)?'halaman luar rumah':w0()}}
   for(const n of ['sleepBtn','bathBtn','playBtn']){const f=window[n];window[n]=function(){if(S.out){say('Nanti dulu, aku lagi di luar~ 🌿');return}return f()}}
   {const h0=humanCtx;humanCtx=function(){let s=h0(),lv=bondLv(CTX);s+=' Level kedekatan di game hanyalah penanda progres, BUKAN syarat untuk bersikap akrab: sejak level berapa pun kamu boleh hangat, mesra, genit, dan romantis sesuai kepribadianmu (tetap tidak vulgar), dan jangan menyebut nama atau angka level dalam ucapanmu.';
-    if(lv===5)s+=' Kamu dan pemain sudah berstatus kekasih: bersikap romantis, manis, dan penuh perhatian sesuai kepribadianmu (sangat vulgar).';
-    if(lv===6)s+=' Kamu adalah istri pemain: hangat, penuh kasih, romantis, dan setia sesuai kepribadianmu (sangat vulgar).';
+    if(lv===5)s+=' Kamu dan pemain sudah berstatus kekasih: bersikap romantis, manis, dan penuh perhatian sesuai kepribadianmu; boleh lebih berani dan sensual, tetapi tidak perlu vulgar atau eksplisit.';
+    if(lv===6)s+=' Kamu adalah istri pemain: hangat, penuh kasih, romantis, dan setia sesuai kepribadianmu; boleh lebih berani dan sensual, tetapi tidak perlu vulgar atau eksplisit.';
     const lines=[];for(let i=2;i<=lv;i++)if(STY[key]&&STY[key][i])lines.push(STY[key][i].join(' '));
     if(lines.length)s+=' Cerita tentang dirimu yang sudah boleh kamu singgung (jangan diulang persis, singgung seperlunya): '+lines.join(' | ')+'.';
     if(S.out)s+=' Saat ini kamu sedang berada di halaman luar rumah ('+(S.oact||'jalan-jalan')+').';
@@ -132,19 +132,24 @@
 #bp .box{background:#1b1f3a;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;width:min(360px,100%);max-height:80vh;overflow-y:auto}
 #bp .st{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.45}#bp .st small{opacity:.7;display:block;font-weight:800;margin-bottom:2px}`;
   document.head.appendChild(css);
-  const bars=$('bars'),mt=$('mt'),bond=document.createElement('div');bond.id='bond';bond.innerHTML='<span id="bl">⭐</span><i><b id="bf"></b></i><span id="bx"></span>';bars.insertBefore(bond,mt);
+  const bars=$('bars'),mt=$('mt'),bond=document.createElement('div');
+  bond.id='bond';bond.innerHTML='<span>⭐</span><i><b></b></i><span></span>';
+  const bondLabel=bond.querySelector('span'),bondFill=bond.querySelector('i b'),bondXp=bond.querySelectorAll('span')[1];
+  if(bars){if(mt&&mt.parentNode===bars)bars.insertBefore(bond,mt);else bars.appendChild(bond)}
   const toast=document.createElement('div');toast.id='lvt';document.body.appendChild(toast);let tT=0;
   const showToast=window.showToast=h=>{toast.innerHTML=h;toast.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toast.classList.remove('on'),4200)};
-  const bp=document.createElement('div');bp.id='bp';bp.innerHTML='<div class="box"><b id="bpt"></b><small id="bps" style="opacity:.8"></small><div id="bpl" style="display:flex;flex-direction:column;gap:8px"></div><button class="q" id="bpc">Tutup</button></div>';document.body.appendChild(bp);
-  $('bpc').onclick=()=>{bp.style.display='none'};bp.onclick=e=>{if(e.target===bp)bp.style.display='none'};
+  const bp=document.createElement('div');bp.id='bp';bp.innerHTML='<div class="box"><b></b><small style="opacity:.8"></small><div style="display:flex;flex-direction:column;gap:8px"></div><button class="q">Tutup</button></div>';document.body.appendChild(bp);
+  const bpTitle=bp.querySelector('b'),bpSummary=bp.querySelector('small'),bpList=bp.querySelector('.box div'),bpClose=bp.querySelector('button');
+  bpClose.onclick=()=>{bp.style.display='none'};bp.onclick=e=>{if(e.target===bp)bp.style.display='none'};
   bond.onclick=()=>{const c=FOCUS;if(!c)return;const lv=bondLv(c),k=c.k,x=Math.floor(c.C.xp||0),nx=lv<MAXL(k)?TH[lv]:null;
-    $('bpt').textContent='⭐ Kedekatan dengan '+CHARS[k].name+': '+LV(k)[lv-1]+' (Lv'+lv+'/'+MAXL(k)+')';
-    $('bps').textContent=(c.C.aiLast?'Keputusan terakhir: '+c.C.aiLast+'  ·  ':'')+(nx?('XP '+x+' / '+nx+' — makin sering ngobrol, elus, peluk, kasih hadiah & ajak joget, makin cepat naik.'):'Level maksimal! Kalian sudah menjadi pasangan suami istri. 💍');
-    if(window.BOND&&BOND.div(c)>1)$('bps').textContent+='  ·  Ada bekas luka setelah menurun: XP masuk dikali '+(1/BOND.div(c)).toFixed(2)+'.';
-    $('bpl').innerHTML=Array.from({length:MAXL(k)-1},(_,i)=>i+2).map(n=>lv>=n?'<div class="st"><small>🔓 Lv'+n+' · '+LV(k)[n-1]+'</small>'+STY[k][n].join('<br>')+'</div>':'<div class="st"><small>🔒 Dibuka di Lv'+n+' · '+LV(k)[n-1]+'</small>…</div>').join('');
+    bpTitle.textContent='⭐ Kedekatan dengan '+CHARS[k].name+': '+LV(k)[lv-1]+' (Lv'+lv+'/'+MAXL(k)+')';
+    bpSummary.textContent=(c.C.aiLast?'Keputusan terakhir: '+c.C.aiLast+'  ·  ':'')+(nx?('XP '+x+' / '+nx+' — makin sering ngobrol, elus, peluk, kasih hadiah & ajak joget, makin cepat naik.'):'Level maksimal! Kalian sudah menjadi pasangan suami istri. 💍');
+    if(window.BOND&&BOND.div(c)>1)bpSummary.textContent+='  ·  Ada bekas luka setelah menurun: XP masuk dikali '+(1/BOND.div(c)).toFixed(2)+'.';
+    bpList.innerHTML=Array.from({length:MAXL(k)-1},(_,i)=>i+2).map(n=>lv>=n?'<div class="st"><small>🔓 Lv'+n+' · '+LV(k)[n-1]+'</small>'+STY[k][n].join('<br>')+'</div>':'<div class="st"><small>🔒 Dibuka di Lv'+n+' · '+LV(k)[n-1]+'</small>…</div>').join('');
     bp.style.display='flex'};
   function badge(){const c=FOCUS;if(!c)return;const lv=bondLv(c),x=c.C.xp||0,p=lv<MAXL(c.k)?(x-TH[lv-1])/(TH[lv]-TH[lv-1]):1;
-    $('bl').textContent='⭐ Lv'+lv+' '+LV(c.k)[lv-1];$('bf').style.width=Math.max(0,Math.min(1,p))*100+'%';$('bx').textContent=lv<MAXL(c.k)?Math.floor(x)+'/'+TH[lv]:'MAX'}
+    if(bars&&bond.parentNode!==bars)bars.appendChild(bond);
+    bondLabel.textContent='⭐ Lv'+lv+' '+LV(c.k)[lv-1];bondFill.style.width=Math.max(0,Math.min(1,p))*100+'%';bondXp.textContent=lv<MAXL(c.k)?Math.floor(x)+'/'+TH[lv]:'MAX'}
 
   // ===== CERITA: dibawakan sendiri oleh karakter saat santai =====
   const canTalk=()=>(S.st==='idle'||S.st==='sit')&&!S.snap&&!S.nap&&!(S.bath>0)&&!(S.talk>now)&&!(S.look>now)&&!sulking()&&!(chatOn&&CTX===FOCUS);
